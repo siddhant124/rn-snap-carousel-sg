@@ -1,0 +1,43 @@
+{
+  "name": "rn-snap-carousel-sg",
+  "version": "1.0.1",
+  "description": "An easiest way to integrate carousels in your react native.",
+  "keywords": [
+    "npm",
+    "react",
+    "native",
+    "carousel",
+    "react",
+    "native",
+    "carousel",
+    "snap",
+    "carousel",
+    "best",
+    "carousel",
+    "for",
+    "react",
+    "native"
+  ],
+  "homepage": "https://github.com/siddhant124/rn-snap-carousel-sg#readme",
+  "bugs": {
+    "url": "https://github.com/siddhant124/rn-snap-carousel-sg/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/siddhant124/rn-snap-carousel-sg.git"
+  },
+  "license": "Apache-2.0",
+  "author": "Siddhant Goyal",
+  "type": "commonjs",
+  "main": "index.tsx",
+  "scripts": {
+    "test": "npm run test"
+  },
+  "peerDependencies": {
+    "react": ">=16.8.0",
+    "react-native": ">=0.60.0"
+  },
+  "devDependencies": {
+    "@types/react": "*"
+  }
+}
