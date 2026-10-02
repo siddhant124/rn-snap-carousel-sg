@@ -321,3 +321,8 @@ Apache-2.0 © [Siddhant Goyal](https://github.com/siddhant124)
 - Pagination support
 - Custom render support
 - TypeScript support
+
+
+<img width="300" alt="Screenshot 2" src="https://github.com/user-attachments/assets/30ae2591-90b0-4065-b8e1-aaffec3a84ff" />
+
+<img width="300" alt="Screenshot 1" src="https://github.com/user-attachments/assets/833382c6-c66c-4bd2-8bcc-b70f13269a3c" />
