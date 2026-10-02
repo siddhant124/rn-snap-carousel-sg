@@ -34,34 +34,49 @@ const BasicCarousel = ({
   paginationDotStyle,
 }: CarouselProps) => {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isInteracting, setIsInteracting] = useState(false);
   const flatListRef = useRef<FlatList<any>>(null);
+  const activeIndexRef = useRef(0);
 
   useEffect(() => {
-    if (autoScroll) {
+    const nextIndex = Math.min(activeIndexRef.current, Math.max(data.length - 1, 0));
+    activeIndexRef.current = nextIndex;
+    setActiveIndex(nextIndex);
+  }, [data.length]);
+
+  useEffect(() => {
+    if (autoScroll && !isInteracting && data.length > 1) {
       const timerId = setInterval(() => {
-        if (activeIndex === data.length - 1) {
-          setActiveIndex(0);
-          flatListRef.current?.scrollToIndex({ index: 0, animated: true });
-        } else {
-          setActiveIndex(activeIndex + 1);
-          flatListRef.current?.scrollToIndex({
-            index: activeIndex + 1,
-            animated: true,
-          });
-        }
+        const nextIndex =
+          activeIndexRef.current >= data.length - 1
+            ? 0
+            : activeIndexRef.current + 1;
+
+        activeIndexRef.current = nextIndex;
+        setActiveIndex(nextIndex);
+        flatListRef.current?.scrollToIndex({ index: nextIndex, animated: true });
       }, scrollInterval);
 
       return () => clearInterval(timerId);
     }
-  }, [activeIndex, autoScroll, scrollInterval, data.length]);
+  }, [autoScroll, data.length, isInteracting, scrollInterval]);
 
   const onViewableItemsChanged = useRef(
     ({ viewableItems }: { viewableItems: any }) => {
-      if (viewableItems.length > 0) {
-        setActiveIndex(viewableItems[0].index);
+      const nextIndex = viewableItems[0]?.index;
+      if (typeof nextIndex === "number") {
+        activeIndexRef.current = nextIndex;
+        setActiveIndex(nextIndex);
       }
     },
   ).current;
+
+  const handleScrollToIndexFailed = ({ index }: { index: number }) => {
+    flatListRef.current?.scrollToOffset({
+      offset: index * screenWidth,
+      animated: true,
+    });
+  };
 
   if (!data || data.length === 0) {
     return null;
@@ -79,12 +94,20 @@ const BasicCarousel = ({
         pagingEnabled
         showsHorizontalScrollIndicator={false}
         onViewableItemsChanged={onViewableItemsChanged}
+        onScrollBeginDrag={() => setIsInteracting(true)}
+        onMomentumScrollEnd={() => setIsInteracting(false)}
+        onScrollToIndexFailed={handleScrollToIndexFailed}
         scrollEventThrottle={16}
         viewabilityConfig={{ viewAreaCoveragePercentThreshold: 50 }}
+        getItemLayout={(_, index) => ({
+          length: screenWidth,
+          offset: screenWidth * index,
+          index,
+        })}
         keyExtractor={(_, index) => index.toString()}
       />
 
-      {showPagination && (
+      {showPagination && data.length > 1 && (
         <View style={[styles.paginationContainer, paginationContainerStyle]}>
           {data.map((_, index) => (
             <View
@@ -106,10 +129,13 @@ const BasicCarousel = ({
 };
 
 const DefaultCarouselCard = ({ item }: { item: any }) => {
+  const imageSource = typeof item === "object" ? item?.image : undefined;
   const imageUri =
-    typeof item === "object" && item?.image
-      ? item.image
-      : "https://www.sciencealert.com/images/2026/01/ai_psychosis_header-3.jpg";
+    typeof imageSource === "string"
+      ? imageSource
+      : imageSource?.[2]?.url ??
+        imageSource?.[0]?.url ??
+        "https://www.sciencealert.com/images/2026/01/ai_psychosis_header-3.jpg";
 
   return (
     <View style={styles.defaultCard}>

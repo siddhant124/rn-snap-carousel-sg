@@ -12,7 +12,7 @@ An easy-to-use, customizable carousel component for React Native with auto-scrol
 - 📍 Built-in pagination dots
 - 🎨 Fully customizable styling
 - 🖼️ Default image carousel or custom render items
-- 📱 Responsive design
+- 📱 Horizontal swipe and paging
 - ⚡ TypeScript support
 - 🪶 Lightweight with zero dependencies
 
@@ -127,7 +127,7 @@ export default App;
 
 ```typescript
 import React from 'react';
-import { View, StyleSheet } from 'react-native';
+import { View, Text, StyleSheet } from 'react-native';
 import BasicCarousel from 'rn-snap-carousel-sg';
 
 const App = () => {
@@ -207,6 +207,12 @@ export default App;
 | `paginationContainerStyle` | `StyleProp<ViewStyle>`       | `undefined`  | Custom style for the pagination container     |
 | `paginationDotStyle`       | `StyleProp<ViewStyle>`       | `undefined`  | Custom style for pagination dots              |
 
+### Auto-Scroll Behavior
+
+Auto-scroll advances to the next item every `scrollInterval` milliseconds and wraps back to the first item after the last. It pauses while the user is dragging the carousel and resumes after the scroll settles. Auto-scroll only runs when there are at least two items.
+
+An empty `data` array renders nothing. Pagination is shown only when `showPagination` is enabled and there are at least two items.
+
 ### Types
 
 ```typescript
@@ -270,9 +276,9 @@ interface CarouselProps {
 
 When no `renderItem` is provided, the carousel will:
 
-- Look for an `image` property in each data item
-- Display the image in a rounded card
-- Use a fallback image if no image is found
+- Read the image from each item's `image` property. This can be a URL string or an array of image objects with `url` fields; for arrays it checks index `2` first, then index `0`.
+- Display it in a rounded card sized to 90% of the screen width and 200 points high.
+- Use a built-in fallback image if the item has no supported image URL.
 
 ## TypeScript Support
 
